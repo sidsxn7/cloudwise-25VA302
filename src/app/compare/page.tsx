@@ -1,8 +1,6 @@
 import Link from "next/link";
 import { getDb } from "@/lib/db";
 
-export const dynamic = "force-dynamic";
-
 export default async function ComparePage() {
   const sql = getDb();
   const rows = await sql`SELECT id, title, workload_json, result_json, created_at FROM scenarios ORDER BY created_at DESC LIMIT 12`;
